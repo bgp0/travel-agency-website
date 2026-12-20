@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wander Atlas — Travel Agency</title>
+<meta name="description" content="Wander Atlas, a fictional travel agency demo with filterable trips and a holiday cost estimator.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#top">✦ Wander<span>Atlas</span></a>
+  <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="main-nav">
+    <a href="#trips">Trips</a><a href="#estimator">Estimator</a><a href="#why">Why us</a><a href="#contact">Contact</a>
+    <span class="demo-label">Demo project</span>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Small-group journeys · Est. 2016</p>
+    <h1>The world, mapped<br>around <em>you.</em></h1>
+    <p class="lede">Hand-built itineraries, local guides and honest prices. Pick a direction — we will handle the trains, stays and sunrise viewpoints.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#trips">Browse trips</a>
+      <a class="btn btn-ghost" href="#estimator">Estimate my holiday</a>
+    </div>
+    <ul class="hero-stats">
+      <li><strong>42</strong><span>countries</span></li>
+      <li><strong>12k+</strong><span>travellers</span></li>
+      <li><strong>4.9★</strong><span>average rating</span></li>
+    </ul>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div>
+    <div class="route"></div><div class="pin p1">✈</div><div class="pin p2">●</div>
+    <div class="ticket"><span>Next departure</span><strong>Kyoto in spring</strong><small>9 days · from $1,890</small></div>
+  </div>
+</section>
+
+<section id="trips" class="section">
+  <div class="section-head">
+    <p class="eyebrow">Featured journeys</p>
+    <h2>Where to next?</h2>
+    <div class="filters" role="group" aria-label="Filter trips by region">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="asia">Asia</button>
+      <button class="filter-btn" data-filter="europe">Europe</button>
+      <button class="filter-btn" data-filter="americas">Americas</button>
+      <button class="filter-btn" data-filter="africa">Africa</button>
+    </div>
+  </div>
+  <div class="trip-grid" id="tripGrid"></div>
+  <p class="empty-note" id="emptyNote" hidden>No trips in this region yet — try another filter.</p>
+</section>
+
+<section id="estimator" class="section estimator-section">
+  <div class="estimator-copy">
+    <p class="eyebrow">Holiday estimator</p>
+    <h2>What will it cost?</h2>
+    <p>Choose a destination, trip length and travel style. The estimate updates instantly — flights, stays and local transport included.</p>
+    <ul class="ticks">
+      <li>No hidden fees, ever</li>
+      <li>Free date changes up to 30 days before</li>
+      <li>Carbon offset included in every booking</li>
+    </ul>
+  </div>
+  <form class="estimator" id="estimatorForm">
+    <label>Destination
+      <select id="destSelect">
+        <option value="210">Kyoto, Japan — $210/day</option>
+        <option value="165">Lisbon, Portugal — $165/day</option>
+        <option value="190">Patagonia, Argentina — $190/day</option>
+        <option value="240">Marrakech &amp; Atlas, Morocco — $240/day</option>
+        <option value="150">Hanoi &amp; Ha Long Bay, Vietnam — $150/day</option>
+      </select>
+    </label>
+    <label>Days <output id="daysOut">7</output>
+      <input type="range" id="daysRange" min="3" max="21" value="7">
+    </label>
+    <label>Travellers
+      <select id="travellersSelect"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+    </label>
+    <fieldset>
+      <legend>Travel style</legend>
+      <label class="radio"><input type="radio" name="style" value="0.8"> Backpacker ×0.8</label>
+      <label class="radio"><input type="radio" name="style" value="1" checked> Comfort ×1.0</label>
+      <label class="radio"><input type="radio" name="style" value="1.6"> Luxury ×1.6</label>
+    </fieldset>
+    <div class="estimate-box">
+      <span>Estimated total</span>
+      <strong id="estimateTotal">$2,940</strong>
+      <small id="estimateDetail">7 days · 2 travellers · Comfort</small>
+    </div>
+  </form>
+</section>
+
+<section id="why" class="section">
+  <div class="section-head"><p class="eyebrow">Why Wander Atlas</p><h2>Travel, without the spreadsheets</h2></div>
+  <div class="why-grid">
+    <article><div class="why-icon">🧭</div><h3>Local guides</h3><p>Every trip is led by someone who lives there — not reading from a script.</p></article>
+    <article><div class="why-icon">🛡️</div><h3>Protected bookings</h3><p>Full refunds if we cancel, and 24/7 on-trip support in English and Arabic.</p></article>
+    <article><div class="why-icon">🌿</div><h3>Lower impact</h3><p>Rail over short flights where possible, family-run stays, offset included.</p></article>
+    <article><div class="why-icon">💬</div><h3>Honest advice</h3><p>We will tell you if a cheaper month or route suits you better.</p></article>
+  </div>
+</section>
+
+<section id="contact" class="section contact-section">
+  <div>
+    <p class="eyebrow">Start planning</p>
+    <h2>Tell us where your<br>mind keeps wandering.</h2>
+    <p class="contact-meta">hello@wanderatlas.example<br>+1 (555) 010-2840<br>14 Compass Lane, open Mon–Sat 9–6</p>
+  </div>
+  <form class="contact-form" id="contactForm" novalidate>
+    <label>Your name<input type="text" id="nameInput" placeholder="Alex Rivera" required></label>
+    <label>Email<input type="email" id="emailInput" placeholder="alex@example.com" required></label>
+    <label>Dream destination<textarea id="msgInput" rows="4" placeholder="Two weeks, mountains and good food…"></textarea></label>
+    <button class="btn btn-primary" type="submit">Request my itinerary</button>
+    <p class="form-msg" id="formMsg" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p><strong>Wander Atlas</strong> — a fictional travel agency. Demo project for portfolio purposes; trips and prices are invented.</p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
